@@ -1,0 +1,15 @@
+{
+  "name": "grand-bazaar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Grand Bazaar — open contracts and SDK for a Turkish-first, non-custodial trading front door on Hyperliquid",
+  "license": "MIT",
+  "workspaces": ["contracts", "sdk"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "npm run test --workspace=sdk && npm run test --workspace=contracts",
+    "compile": "npm run compile --workspace=contracts"
+  }
+}

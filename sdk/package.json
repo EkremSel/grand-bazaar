@@ -1,0 +1,23 @@
+{
+  "name": "@grand-bazaar/sdk",
+  "version": "0.1.0",
+  "description": "Calldata encoders for placing and cancelling HyperCore orders through a Grand Bazaar account contract",
+  "license": "MIT",
+  "main": "dist/core-writer.encoder.js",
+  "types": "dist/core-writer.encoder.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "jest"
+  },
+  "dependencies": {
+    "ethers": "^6.10.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.11.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.3.3"
+  }
+}
