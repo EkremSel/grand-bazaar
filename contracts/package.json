@@ -1,7 +1,7 @@
 {
   "name": "@grand-bazaar/contracts",
   "version": "0.1.0",
-  "description": "Per-user HyperEVM account contracts that trade on Hyperliquid HyperCore",
+  "description": "HyperEVM account contracts that trade on Hyperliquid HyperCore, and yes/no markets on Base tokenized-stock prices",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -9,7 +9,10 @@
     "test": "hardhat test",
     "deploy:testnet": "hardhat run scripts/deploy-hypercore.ts --network hyperliquidTestnet",
     "deploy:mainnet": "hardhat run scripts/deploy-hypercore.ts --network hyperliquid",
-    "clean": "hardhat clean"
+    "clean": "hardhat clean",
+    "deploy:hisse": "hardhat run scripts/deploy-hisse.ts --network baseSepolia",
+    "markets:hisse": "hardhat run scripts/create-hisse-markets.ts --network baseSepolia",
+    "mirror:hisse": "hardhat run scripts/mirror-prices.ts --network baseSepolia"
   },
   "dependencies": {
     "@openzeppelin/contracts": "^5.0.0",

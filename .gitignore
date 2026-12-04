@@ -11,6 +11,7 @@ artifacts/
 typechain-types/
 coverage/
 coverage.json
+edr-cache/
 
 # Environment — never commit real keys
 .env*

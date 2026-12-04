@@ -1,0 +1,46 @@
+{
+  "network": "baseSepolia",
+  "chainId": 84532,
+  "deployer": "0x4c2fB17C8AA89427861E070b1266C43eA13039bf",
+  "deployedAt": "2026-12-04T09:22:02.859Z",
+  "collateral": "0x7f286E00Ad2e99d6FDBf19C8e3d01C1C0ff5c970",
+  "implementation": "0xeba37b918DE786c242e3801Ad3d3E18552e41afF",
+  "factory": "0xde548CeA37fb0E74eA65cf67EF4Eb1CC0c9D91fe",
+  "feeds": {
+    "NVDA": {
+      "mirror": "0xb91c5DCd2F618D9146549bC9E2A66c402e01DD3a",
+      "source": "0x04689a41629776563E6822F76f2e57D148d28513",
+      "token": "0xb20000000000000000000078ee7ce2fE4908108C"
+    },
+    "TSLA": {
+      "mirror": "0xe39e7555BD7E89bC4186448293FA0cEC0C415301",
+      "source": "0xFaf869185383a24F8cb00e27BdA6b63B9905DCb4",
+      "token": "0xb2000000000000000000001e800a7f5189430cD0"
+    },
+    "AAPL": {
+      "mirror": "0x8b29E8d658cf3b3D2cf1CDD03817a4c2377C4E92",
+      "source": "0x787f13dEa48Db0897CbCDD985de77809D837F988",
+      "token": "0xb200000000000000000000C2e324d24d7eEcd1fb"
+    },
+    "MSFT": {
+      "mirror": "0x3EDFe2bd2056C0885Fa990138c93c029B553a47e",
+      "source": "0xeB10A6c9aa7E537aEd766C08c35Dae35B321b18c",
+      "token": "0xB200000000000000000000Ab99cFa739E253872B"
+    },
+    "META": {
+      "mirror": "0x04b38156a85C1484B93d4538F5Edd88Fb903e62E",
+      "source": "0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D",
+      "token": "0xb2000000000000000000008bC8786B856E61707C"
+    },
+    "AMZN": {
+      "mirror": "0xd58C4b72feaaC92dd6FeFd2B2Be2d17AbaCD3927",
+      "source": "0x06A8E4b3aBB3B7543d8396FB2B763d22820cB295",
+      "token": "0xb200000000000000000000d9192b6B456483C2E8"
+    },
+    "GOOGL": {
+      "mirror": "0x732F1828ae89865789bEF8A34DF1a37410B156b1",
+      "source": "0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2",
+      "token": "0xb2000000000000000000002D0BA3164cc74f58B7"
+    }
+  }
+}

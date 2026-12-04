@@ -1,5 +1,13 @@
 import { HardhatUserConfig } from "hardhat/config";
 import "@nomicfoundation/hardhat-toolbox";
+import * as path from "path";
+
+// Load contracts/.env when present (Node's built-in loader). It is git-ignored.
+try {
+  process.loadEnvFile(path.join(__dirname, ".env"));
+} catch {
+  /* no .env: fine for compile/test */
+}
 
 const accounts = process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [];
 
@@ -31,6 +39,18 @@ const config: HardhatUserConfig = {
       url: process.env.HYPEREVM_TESTNET_RPC || "https://rpc.hyperliquid-testnet.xyz/evm",
       accounts,
       chainId: 998,
+    },
+    // Base: Hisse markets on tokenized-stock reference prices. The Coinbase NAV feeds
+    // exist on Base mainnet only; the testnet demo reads MirrorPriceFeed copies.
+    base: {
+      url: process.env.BASE_RPC_URL || "https://mainnet.base.org",
+      accounts,
+      chainId: 8453,
+    },
+    baseSepolia: {
+      url: process.env.BASE_SEPOLIA_RPC_URL || "https://sepolia.base.org",
+      accounts,
+      chainId: 84532,
     },
   },
   paths: {

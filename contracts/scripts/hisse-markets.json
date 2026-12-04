@@ -1,0 +1,22 @@
+{
+  "_comment": "Demo markets for Base Sepolia. strike = USD per token (feed units, 8 decimals applied by the script). Times are UTC. US regular close is 21:00 UTC in winter (EST). Earnings-season resolve dates are chosen safely AFTER each company's usual Q4 reporting window; exact report dates were not yet announced on 2026-12-04.",
+  "markets": [
+    { "symbol": "NVDA", "strike": 145, "close": "2026-12-04T20:00:00Z", "resolve": "2026-12-04T21:00:00Z", "kind": "today" },
+
+    { "symbol": "NVDA",  "strike": 150, "close": "2026-12-11T14:30:00Z", "resolve": "2026-12-11T21:00:00Z", "kind": "weekly" },
+    { "symbol": "TSLA",  "strike": 420, "close": "2026-12-11T14:30:00Z", "resolve": "2026-12-11T21:00:00Z", "kind": "weekly" },
+    { "symbol": "AAPL",  "strike": 350, "close": "2026-12-11T14:30:00Z", "resolve": "2026-12-11T21:00:00Z", "kind": "weekly" },
+    { "symbol": "MSFT",  "strike": 460, "close": "2026-12-11T14:30:00Z", "resolve": "2026-12-11T21:00:00Z", "kind": "weekly" },
+    { "symbol": "META",  "strike": 625, "close": "2026-12-11T14:30:00Z", "resolve": "2026-12-11T21:00:00Z", "kind": "weekly" },
+    { "symbol": "AMZN",  "strike": 260, "close": "2026-12-11T14:30:00Z", "resolve": "2026-12-11T21:00:00Z", "kind": "weekly" },
+    { "symbol": "GOOGL", "strike": 290, "close": "2026-12-11T14:30:00Z", "resolve": "2026-12-11T21:00:00Z", "kind": "weekly" },
+
+    { "symbol": "TSLA",  "strike": 450, "close": "2027-01-25T14:30:00Z", "resolve": "2027-02-12T21:00:00Z", "kind": "earnings" },
+    { "symbol": "MSFT",  "strike": 480, "close": "2027-01-25T14:30:00Z", "resolve": "2027-02-12T21:00:00Z", "kind": "earnings" },
+    { "symbol": "META",  "strike": 650, "close": "2027-01-25T14:30:00Z", "resolve": "2027-02-12T21:00:00Z", "kind": "earnings" },
+    { "symbol": "AAPL",  "strike": 360, "close": "2027-01-25T14:30:00Z", "resolve": "2027-02-12T21:00:00Z", "kind": "earnings" },
+    { "symbol": "AMZN",  "strike": 270, "close": "2027-01-25T14:30:00Z", "resolve": "2027-02-12T21:00:00Z", "kind": "earnings" },
+    { "symbol": "GOOGL", "strike": 300, "close": "2027-01-25T14:30:00Z", "resolve": "2027-02-12T21:00:00Z", "kind": "earnings" },
+    { "symbol": "NVDA",  "strike": 160, "close": "2027-02-19T14:30:00Z", "resolve": "2027-03-05T21:00:00Z", "kind": "earnings" }
+  ]
+}
