@@ -48,7 +48,8 @@ async function activity(conn, pda, authority) {
       console.log(`${m.label}: missing`);
       continue;
     }
-    const lEff = i80f48ToNumber(a.lZero) * Math.sqrt(Math.max(m.endTs - now, 1));
+    // price as the program reads it: reserves are as of last_accrual_ts, so use L_eff then
+    const lEff = i80f48ToNumber(a.lZero) * Math.sqrt(Math.max(m.endTs - a.lastAccrualTs.toNumber(), 1));
     const p = a.resolved ? (a.winningSide === 1 ? 1 : 0) : priceFromReserves(i80f48ToNumber(a.reserveYes), i80f48ToNumber(a.reserveNo), lEff);
     const state = a.resolved ? `RESOLVED ${a.winningSide === 1 ? 'YES' : 'NO'}` : now < m.endTs ? 'open' : 'closed';
     let extra = '';
