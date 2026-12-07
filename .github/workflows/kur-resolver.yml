@@ -1,0 +1,45 @@
+# Kur Kalkanı resolver: settles closed markets on Solana devnet from the TCMB bulletin (+ Pyth for
+# gold). TCMB publishes at 12:30 UTC on business days; running every 15 minutes resolves each market
+# shortly after its bulletin appears. The builder key (market authority, devnet only) comes from the
+# KUR_BUILDER_SECRET repository secret and is never written to disk.
+name: kur-resolver
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only print what would be resolved'
+        type: boolean
+        default: false
+
+concurrency:
+  group: kur-resolver
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: solana
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: solana/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: Resolve closed markets
+        env:
+          BUILDER_SECRET: ${{ secrets.KUR_BUILDER_SECRET }}
+          KUR_REGISTRY: ${{ github.workspace }}/solana/deployments/devnet.json
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: npm run resolve

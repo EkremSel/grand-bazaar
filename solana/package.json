@@ -1,0 +1,25 @@
+{
+  "name": "@grand-bazaar/kur-solana",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kur Kalkanı: Turkish lira / gold prediction markets on Solana devnet (pm-AMM), resolved from TCMB official rates and Pyth on-chain prices.",
+  "license": "MIT",
+  "scripts": {
+    "wallet": "node scripts/wallet.cjs",
+    "create": "node scripts/create-markets.cjs",
+    "resolve": "node scripts/resolve.cjs",
+    "status": "node scripts/status.cjs",
+    "test": "node --test lib/oracle.test.cjs",
+    "gas": "node scripts/gas.cjs",
+    "selftest": "node scripts/selftest-resolve.cjs"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.0.1",
+    "@pm-amm/sdk": "0.2.0",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

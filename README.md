@@ -21,6 +21,7 @@ client-side encoder that talks to it.
 |---|---|
 | [`contracts/`](contracts) | HyperEVM contracts: `HyperCoreLib` (precompile reads + CoreWriter encoding), `KapalicarsiAccount` (per-user, owner-gated trading account) and `KapalicarsiAccountFactory` (deterministic EIP-1167 clones) |
 | [`contracts/contracts/hisse/`](contracts/contracts/hisse) | **Hisse markets on Base**: yes/no markets on Coinbase tokenized-stock reference prices (`HisseMarket`, `HisseMarketFactory`, `SettlementRound`), plus testnet-only `MirrorPriceFeed` and `TestUSD` |
+| [`solana/`](solana) | **Kur Kalkanı on Solana**: Turkish lira / gold prediction markets on [pm-AMM](https://github.com/sparkfun-labs/pm-amm) (devnet), with a TCMB + Pyth oracle adapter that writes its evidence on-chain in the resolving transaction |
 | [`sdk/`](sdk) | `@grand-bazaar/sdk`, pure TypeScript encoders for order and cancel calldata (cloids, 1e8 fixed-point scaling, time-in-force mapping) |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Design, account model, wire format and protocol caveats |
 | [`docs/HISSE.md`](docs/HISSE.md) | Hisse markets: pricing, settlement rule, refunds, testnet price mirroring |
@@ -50,6 +51,22 @@ Base Sepolia deployment (see [`contracts/deployments/baseSepolia.json`](contract
 | `HisseMarket` (implementation) | [`0xeba37b918DE786c242e3801Ad3d3E18552e41afF`](https://sepolia.basescan.org/address/0xeba37b918DE786c242e3801Ad3d3E18552e41afF) |
 | `TestUSD` (tUSD) | [`0x7f286E00Ad2e99d6FDBf19C8e3d01C1C0ff5c970`](https://sepolia.basescan.org/address/0x7f286E00Ad2e99d6FDBf19C8e3d01C1C0ff5c970) |
 
+## Kur Kalkanı on Solana (devnet)
+
+*Kur Kalkanı* means "lira shield". Each market asks a question Turkish savers actually have,
+for example *"Will USD/TRY be at or above 60 at the 31 March 2027 TCMB fixing?"*, so a saver
+holding lira can buy a cheap Yes as insurance against a slide. Built for the Solana
+Perps & Prediction Markets hackathon (December 2026).
+
+- **Try it:** https://grand-bazaar-nine.vercel.app/kur (Turkish by default, EN toggle). A wallet is
+  created in your browser and funded with devnet test money; Phantom, Solflare and Backpack work too.
+- **Pricing:** [pm-AMM](https://github.com/sparkfun-labs/pm-amm), the Paradigm prediction-market AMM
+  on Solana, so even niche Turkish questions always have a price.
+- **Settlement:** the official TCMB (central bank) indicative rate published at 15:30 Istanbul; gram
+  gold also uses Pyth XAU/USD read on-chain. The resolver sends one transaction holding a Memo
+  with the source data plus `resolve_market`, so anyone can check the result against the TCMB archive.
+- **Details:** [`solana/README.md`](solana/README.md). Markets: [`solana/deployments/devnet.json`](solana/deployments/devnet.json).
+
 ## Quick start
 
 Requires Node.js 20+.
@@ -64,6 +81,7 @@ Per package:
 ```bash
 cd sdk && npm test                    # encoder unit tests (Jest)
 cd contracts && npx hardhat test      # contract tests (Hardhat)
+cd solana && npm install && npm test  # Kur Kalkanı oracle tests (node:test)
 ```
 
 Check the settlement logic against the live NVDA feed on Base mainnet (read-only, needs
@@ -96,7 +114,8 @@ npm run deploy:testnet                # HyperEVM testnet (chainId 998)
 ## Status
 
 - Contracts and SDK are tested on a local node. They have **not been audited**
-  and are not deployed to mainnet. The Hisse markets run on Base Sepolia only.
+  and are not deployed to mainnet. The Hisse markets run on Base Sepolia only, and
+  Kur Kalkanı runs on Solana devnet only (pm-AMM itself is unaudited and upgradeable).
 - Precompile addresses and CoreWriter encodings follow the current Hyperliquid
   docs. Verify them against the latest spec before any mainnet use.
 - The live site is a read-only preview. Trading is not available.

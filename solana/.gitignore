@@ -1,0 +1,3 @@
+# Devnet keypairs (builder = market authority/resolver). Never commit.
+.keys/
+node_modules/
